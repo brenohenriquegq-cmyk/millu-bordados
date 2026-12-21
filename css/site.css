@@ -596,3 +596,6 @@ body.menu-aberto .gaveta { opacity: 1; visibility: visible; transform: none; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .rv, .palavra { opacity: 1; transform: none; filter: none; }
 }
+
+/* aviso pequeno dentro dos painéis do Ateliê (linha e bordadinho) */
+.at-nota { text-align: left; margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-3); background: var(--creme-2); border-radius: 12px; padding: 9px 12px; }

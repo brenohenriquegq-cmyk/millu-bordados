@@ -474,7 +474,7 @@
         `• Nome: *${est.nome.trim() || '(vou decidir)'}*`,
         `• Peça: ${b.manta ? `Manta de tricô (${mantaDe(est.manta).nome.toLowerCase()})` : b.titulo}`,
         `• Letra: ${fonteDe(est.fonte).nome}`,
-        `• Cor da linha: ${linhaDe(est.linha).nome}`,
+        `• Cor da linha: ${linhaDe(est.linha).nome} (ou a que combinar com a saída)`,
         `• Bordadinho: ${est.motivo === 'nenhum' ? 'só o nome' : mot.nome}`,
         '', 'Pode me ajudar a escolher o kit e fazer o pedido?'
       ];
