@@ -1,6 +1,7 @@
 /* =====================================================================
-   Logo da Millu: 3 opções, todas feitas sobre o vetor da logo original.
-   MilluLogo.mount(elemento, { variante:'a'|'b'|'c', animar:true, aoTerminar })
+   Logo da Millu: 4 opções, todas feitas sobre o vetor da logo original
+   (a D, mistura da B com a C, é a escolhida e abre o site).
+   MilluLogo.mount(elemento, { variante:'a'|'b'|'c'|'d', animar:true, aoTerminar })
    ===================================================================== */
 (function () {
   const D = window.MILLU_LOGO_DATA;
@@ -10,7 +11,8 @@
   const VARIANTES = {
     a: { nome: 'Clássica', desc: 'A logo de vocês, fiel ao desenho original, em azul-marinho com o coração rosa. A agulha entra, a linha desenha o coração (o pingo do “i”) e o nome se escreve.' },
     b: { nome: 'Bordada no bastidor', desc: 'A mesma logo como um bordado de verdade: linha em relevo sobre linho, dentro de um bastidor. Vira selo, foto de perfil e etiqueta.' },
-    c: { nome: 'Menino & Menina', desc: 'O nome em degradê rosa e azul, com uma agulhinha que borda cada letra na hora, e “BORDADOS” em letras modernas.' }
+    c: { nome: 'Menino & Menina', desc: 'O nome em degradê rosa e azul, com uma agulhinha que borda cada letra na hora, e “BORDADOS” em letras modernas.' },
+    d: { nome: 'Bastidor Menino & Menina', desc: 'A escolhida: o bordado em relevo no bastidor da B, com o “millu” bordado no degradê rosa, lilás e azul da C.' }
   };
 
   // agulha: polígono fino em volta dela (para pintar de prata só a agulha)
@@ -48,7 +50,7 @@
     return `
       <g${m('mAg')}><path d="${D.agulha}" fill="url(#${u}prata)" fill-rule="evenodd" clip-path="url(#${u}soAgulha)"/></g>
       <g${m('mLi')}><path d="${D.agulha}" fill="${o.corLinha}" fill-rule="evenodd" mask="url(#${u}semAgulha)"${o.filtro ? ` filter="url(#${u}emb)"` : ''}/></g>
-      <g${m('mLe')}><path d="${D.letras}" fill="${o.corLetras}" fill-rule="evenodd"${o.filtro ? ` filter="url(#${u}emb)"` : ''}/></g>
+      <g${m('mLe')}><path d="${D.letras}" fill="${o.corLetras}" fill-rule="evenodd"${o.filtro ? ` filter="url(#${u}${o.filtroLetras || 'emb'})"` : ''}/></g>
       ${bordados}`;
   }
 
@@ -72,9 +74,10 @@
     </svg>`;
   }
 
-  function svgB(u, o) {
+  // B = bordada no bastidor; com "mista" vira a D: o mesmo bordado, mas o "millu" no degradê da C
+  function svgB(u, o, mista) {
     const cx = 300, cy = 312;
-    return `<svg class="millu-logo v-b" viewBox="0 0 600 640" role="img" aria-label="Millu Bordados">
+    return `<svg class="millu-logo ${mista ? 'v-d' : 'v-b'}" viewBox="0 0 600 640" role="img" aria-label="Millu Bordados">
       <defs>${defsBase(u)}
         <linearGradient id="${u}madeira" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stop-color="#EDD3AE"/><stop offset=".35" stop-color="#D4AC7C"/><stop offset=".7" stop-color="#C0925F"/><stop offset="1" stop-color="#A9784A"/>
@@ -105,12 +108,31 @@
         </pattern>
         <pattern id="${u}cetimRosa" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
           <rect width="2.2" height="2.2" fill="#DD7495"/><rect width=".9" height="2.2" fill="#F0A3BB"/>
+        </pattern>${mista ? `
+        <linearGradient id="${u}deg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="535" y2="0">
+          <stop offset="0" stop-color="#E9849F"/><stop offset=".45" stop-color="#B99AD6"/><stop offset="1" stop-color="#6FA2D9"/>
+        </linearGradient>
+        <pattern id="${u}riscas" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-58)">
+          <rect width="1.1" height="2.6" fill="#fff" fill-opacity=".17"/><rect x="1.4" width=".9" height="2.6" fill="#2C3150" fill-opacity=".07"/>
         </pattern>
+        <filter id="${u}embC" x="-4%" y="-6%" width="108%" height="116%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="b"/>
+          <feSpecularLighting in="b" surfaceScale="3.4" specularConstant=".9" specularExponent="38" lighting-color="#ffffff" result="s"><feDistantLight azimuth="225" elevation="50"/></feSpecularLighting>
+          <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+          <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".55" k4="0" result="lit"/>
+          <feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="sh"/>
+          <feOffset in="sh" dx=".8" dy="1.8" result="sh2"/>
+          <feComponentTransfer in="sh2" result="sh3"><feFuncA type="linear" slope=".42"/></feComponentTransfer>
+          <feMerge><feMergeNode in="sh3"/><feMergeNode in="lit"/></feMerge>
+        </filter>
+        <pattern id="${u}cetimDeg" width="535" height="346" patternUnits="userSpaceOnUse">
+          <rect width="535" height="346" fill="url(#${u}deg)"/><rect width="535" height="346" fill="url(#${u}riscas)"/>
+        </pattern>` : ''}
         <filter id="${u}sombra" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
         <clipPath id="${u}aro"><circle cx="${cx}" cy="${cy}" r="252"/></clipPath>
         <mask id="${u}mPonto" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="640"><circle data-ponto cx="${cx}" cy="${cy}" r="232" fill="none" stroke="#fff" stroke-width="8" transform="rotate(-90 ${cx} ${cy})"/></mask>
       </defs>
-      <g class="bastidor">
+      <g class="lg-aro">
         <circle cx="${cx}" cy="${cy + 7}" r="280" fill="rgba(60,40,25,.18)" filter="url(#${u}sombra)"/>
         <circle cx="${cx}" cy="${cy}" r="276" fill="url(#${u}madeira)"/>
         <circle cx="${cx}" cy="${cy}" r="266" fill="url(#${u}madeira2)"/>
@@ -129,7 +151,7 @@
         <circle cx="${cx}" cy="${cy}" r="232" fill="none" stroke="#E8A4B8" stroke-width="2.4" stroke-dasharray="7 7" stroke-linecap="round"${o.animar ? ` mask="url(#${u}mPonto)"` : ''}/>
       </g>
       <g transform="translate(${cx - 535 * .78 / 2} ${cy - 346 * .78 / 2 - 8}) scale(.78)">
-        ${corpo(u, Object.assign({ corLetras: `url(#${u}cetimTinta)`, corLinha: `url(#${u}cetimRosa)`, corBordados: '#3A4470', filtro: true, filtroB: true }, o))}
+        ${corpo(u, Object.assign({ corLetras: mista ? `url(#${u}cetimDeg)` : `url(#${u}cetimTinta)`, filtroLetras: mista ? 'embC' : 'emb', corLinha: `url(#${u}cetimRosa)`, corBordados: '#3A4470', filtro: true, filtroB: true }, o))}
       </g>
     </svg>`;
   }
@@ -138,7 +160,7 @@
     const o = Object.assign({ variante: 'a', animar: true }, opcoes || {});
     if (reduz) o.animar = false;
     const u = 'ml' + (++uid) + '-';
-    const fab = { a: svgA, b: svgB, c: svgC }[o.variante] || svgA;
+    const fab = { a: svgA, b: svgB, c: svgC, d: (u, op) => svgB(u, op, true) }[o.variante] || svgA;
     el.innerHTML = fab(u, o);
     const svg = el.querySelector('svg');
     const ctl = { svg, replay: () => mount(el, opcoes), finish: () => {} };
@@ -150,10 +172,10 @@
     const wipe = svg.querySelector('[data-wipe]');
     const ponto = svg.querySelector('[data-ponto]');
     let pontoL = 0; if (ponto) { pontoL = 2 * Math.PI * 232; ponto.style.strokeDasharray = pontoL; ponto.style.strokeDashoffset = pontoL; }
-    const bast = svg.querySelector('.bastidor');
+    const bast = svg.querySelector('.lg-aro');
     const agulhinha = svg.querySelector('.agulhinha');
 
-    const atraso = o.variante === 'b' ? 900 : 0;
+    const atraso = (o.variante === 'b' || o.variante === 'd') ? 900 : 0;
     const T = {
       bastidor: [0, 800], ponto: [350, 1300],
       agulha: [atraso + 0, 520], linha: [atraso + 380, 950], letras: [atraso + 1150, o.variante === 'c' ? 2300 : 1750], bordados: [atraso + (o.variante === 'c' ? 3300 : 2750), 650]

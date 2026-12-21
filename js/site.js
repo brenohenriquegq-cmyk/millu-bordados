@@ -10,10 +10,14 @@
   const zap = msg => `https://wa.me/${M.whatsapp}?text=${encodeURIComponent(msg)}`;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  // ------------------------------------------------------------ logo escolhida (?logo=a|b|c)
+  // sem zoom de pinça: o Safari do iPhone ignora o "user-scalable=no", então a trava vai aqui também
+  ['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+
+  // ------------------------------------------------------------ logo: a D (bastidor + degradê) é a escolhida;
+  // ?logo=a|b|c no link mostra as outras opções (página logos.html)
   const pedida = (new URLSearchParams(location.search).get('logo') || '').toLowerCase();
-  if (['a', 'b', 'c'].includes(pedida)) sessionStorage.setItem('millu-logo', pedida);
-  const variante = ['a', 'b', 'c'].includes(pedida) ? pedida : (sessionStorage.getItem('millu-logo') || 'a');
+  const variante = ['a', 'b', 'c', 'd'].includes(pedida) ? pedida : 'd';
+  const noBastidor = variante === 'b' || variante === 'd';
   $$('[data-logo]').forEach(el => MilluLogo.mount(el, { variante, animar: false }));
 
   // ------------------------------------------------------------ links fixos
@@ -99,15 +103,17 @@
     setTimeout(() => abertura.remove(), 1050);
     setTimeout(() => { iniciarRevelar(); bastidor && bastidor.comecar(); aoRolar(); }, 250);
   }
-  if (sessionStorage.getItem('millu-abertura') || reduz) {
-    abertura.remove(); abriu = true;
-    document.body.classList.remove('abrindo');
-    iniciarRevelar(); bastidor && bastidor.comecar();
+  // a logo abre o site toda vez que alguém entra (pedido do Breno)
+  const caixaLogo = $('#abLogo');
+  if (noBastidor) caixaLogo.classList.add('v-b');
+  if (reduz) {
+    // celular com "reduzir movimento": a logo aparece pronta, sem se desenhar
+    MilluLogo.mount(caixaLogo, { variante, animar: false });
+    abertura.classList.add('frase');
+    $('.ab-pular').addEventListener('click', terminarAbertura);
+    setTimeout(terminarAbertura, 1800);
   } else {
-    sessionStorage.setItem('millu-abertura', '1');
-    const caixa = $('#abLogo');
-    if (variante === 'b') caixa.classList.add('v-b');
-    const ctl = MilluLogo.mount(caixa, {
+    const ctl = MilluLogo.mount(caixaLogo, {
       variante, animar: true,
       aoTerminar: () => { abertura.classList.add('frase'); setTimeout(terminarAbertura, 1000); }
     });
@@ -238,7 +244,7 @@
   const story = $('#story'), sBarras = $('#storyBarras'), sImg = $('#storyImg'), sLeg = $('#storyLeg');
   $('#bolinhas').innerHTML = M.stories.map(s => `<button class="bolinha" type="button" data-story="${s.id}"><span class="anel"><img src="${s.capa}" alt="" loading="lazy"></span>${s.titulo}</button>`).join('');
   $('#storyAv').innerHTML = '';
-  MilluLogo.mount($('#storyAv'), { variante: variante === 'b' ? 'b' : 'a', animar: false });
+  MilluLogo.mount($('#storyAv'), { variante: noBastidor ? variante : 'a', animar: false });
   let sAtual = null, sIdx = 0, sT0 = 0, sRaf = 0, sPausa = false, sPausaEm = 0;
   const DUR = 4800;
   function linkDestaque(s) {
@@ -343,39 +349,101 @@
       <div class="res-op"><div><b>PAC</b><span>${reg.pacDias[0]} a ${reg.pacDias[1]} dias úteis</span></div><strong>${faixa(reg.pac)}</strong></div>
       <div class="res-op"><div><b>SEDEX</b><span>${reg.sedexDias[0]} a ${reg.sedexDias[1]} dias úteis</span></div><strong>${faixa(reg.sedex)}</strong></div>
       <a class="btn btn-zap btn-peq" target="_blank" rel="noopener" href="${zap(`Olá, Millu! 😊 Quero saber o frete exato de um kit para o CEP ${cep.value} (${dados.localidade}/${dados.uf}).`)}"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-zap"/></svg>Pedir o valor exato</a>`;
+    if (dpp.value) calcularPrazo(); // refaz a contagem com o prazo de entrega da região
   });
 
-  // ------------------------------------------------------------ vai chegar a tempo?
+  // ------------------------------------------------------------ quanto falta para o bebê chegar? (contagem ao vivo)
+  // Em vez de uma data-limite (que dá margem para deixar para depois), mostra quanto falta para o parto,
+  // a semana da gestação e o que acontece se a pessoa pedir HOJE.
   const dpp = $('#dpp'), resPrazo = $('#resPrazo');
   const hoje = new Date(); hoje.setHours(12, 0, 0, 0);
-  const iso = d => d.toISOString().slice(0, 10);
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   dpp.min = iso(hoje);
   const max = new Date(hoje); max.setDate(max.getDate() + 300); dpp.max = iso(max);
-  $('#notaPrazo').textContent = `Conta feita com cerca de ${M.producaoDiasUteis} dias úteis de produção (a Millu confirma no pedido) mais o prazo de entrega, para o kit estar em casa por volta da 36ª semana.`;
-  const menosUteis = (d, n) => { const r = new Date(d); let k = 0; while (k < n) { r.setDate(r.getDate() - 1); const w = r.getDay(); if (w !== 0 && w !== 6) k++; } return r; };
-  const dataBR = d => d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long' });
-  const semana = d => d.toLocaleDateString('pt-BR', { weekday: 'long' });
-  $('#formDpp').addEventListener('submit', e => {
-    e.preventDefault();
+  // dias úteis: pula fim de semana e feriados nacionais (fixos + Carnaval, Sexta-feira Santa e Corpus Christi)
+  const pascoa = a => {
+    const b = a % 19, c = Math.floor(a / 100), d = a % 100, e = Math.floor(c / 4), f = c % 4, g = Math.floor((c + 8) / 25), h = Math.floor((c - g + 1) / 3);
+    const i = (19 * b + c - e - h + 15) % 30, k = Math.floor(d / 4), l = d % 4, m = (32 + 2 * f + 2 * k - i - l) % 7, n = Math.floor((b + 11 * i + 22 * m) / 451);
+    return new Date(a, Math.floor((i + m - 7 * n + 114) / 31) - 1, ((i + m - 7 * n + 114) % 31) + 1, 12);
+  };
+  const feriados = new Set();
+  [hoje.getFullYear(), hoje.getFullYear() + 1].forEach(a => {
+    ['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25'].forEach(md => feriados.add(`${a}-${md}`));
+    const p = pascoa(a);
+    [-48, -47, -2, 60].forEach(k => { const x = new Date(p); x.setDate(x.getDate() + k); feriados.add(iso(x)); });
+  });
+  const util = d => d.getDay() !== 0 && d.getDay() !== 6 && !feriados.has(iso(d));
+  const maisUteis = (d, n) => { const r = new Date(d); let k = 0; while (k < n) { r.setDate(r.getDate() + 1); if (util(r)) k++; } return r; };
+  const dataBR = d => `${d.getDate() === 1 ? '1º' : d.getDate()} de ${d.toLocaleDateString('pt-BR', { month: 'long' })}`;
+  const dois = n => String(n).padStart(2, '0');
+  function notaPrazo() {
+    $('#notaPrazo').textContent = `Datas aproximadas: cerca de ${M.producaoDiasUteis} dias úteis de produção (a Millu confirma no pedido) mais o prazo de entrega` +
+      (regiaoUsada ? ` para ${regiaoUsada.regiao}.` : ' (calcule o frete para usar o prazo da sua região).');
+  }
+  notaPrazo();
+  let relogio = 0;
+  function calcularPrazo() {
+    clearInterval(relogio);
     resPrazo.classList.add('on');
+    resPrazo.classList.remove('cheio', 'urgente');
     if (!dpp.value) { resPrazo.innerHTML = '<p class="erro">Escolha a data prevista do parto.</p>'; return; }
     const parto = new Date(dpp.value + 'T12:00:00');
-    const emCasa = new Date(parto); emCasa.setDate(emCasa.getDate() - M.folgaAntesDoParto);
+    if (isNaN(parto) || parto < hoje) { resPrazo.innerHTML = '<p class="erro">Escolha uma data a partir de hoje.</p>'; return; }
+    notaPrazo();
+    const alvo = new Date(dpp.value + 'T00:00:00').getTime();
     const entrega = regiaoUsada ? regiaoUsada.pacDias[1] : 10;
-    const pronto = menosUteis(emCasa, entrega);
-    const pedir = menosUteis(pronto, M.producaoDiasUteis);
-    const apertado = pedir < hoje;
-    resPrazo.innerHTML = apertado
-      ? `<p class="destaque-data">Está apertadinho!</p><p>Pelo prazo padrão, o ideal seria ter pedido até ${dataBR(pedir)}. Mas fale com a Millu agora: ela vê com você o que dá para fazer.</p>
-         <a class="btn btn-zap btn-peq" target="_blank" rel="noopener" href="${zap(`Olá, Millu! 😊 Meu bebê está previsto para ${parto.toLocaleDateString('pt-BR')}. Ainda dá tempo de fazer um kit?`)}"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-zap"/></svg>Perguntar à Millu</a>`
-      : `<p class="miudo" style="margin:0">Faça o seu pedido até</p><p class="destaque-data">${semana(pedir)}, ${dataBR(pedir)}</p>
-         <div class="linha-tempo">
-           <div class="lt-item" style="--c:var(--rosa)"><div><b>Pedido e nome do bebê</b><span>até ${dataBR(pedir)}</span></div></div>
-           <div class="lt-item" style="--c:var(--lilas)"><div><b>Bordado pronto</b><span>até ${dataBR(pronto)}</span></div></div>
-           <div class="lt-item" style="--c:var(--azul)"><div><b>Kit em casa</b><span>até ${dataBR(emCasa)}${regiaoUsada ? '' : ' (entrega de até 10 dias úteis)'}</span></div></div>
-           <div class="lt-item" style="--c:var(--ouro)"><div><b>Chegada do bebê</b><span>${dataBR(parto)} ♡</span></div></div>
-         </div>`;
-  });
+    const pronto = maisUteis(hoje, M.producaoDiasUteis);
+    const emCasa = maisUteis(pronto, entrega);
+    const ideal = new Date(parto); ideal.setDate(ideal.getDate() - M.folgaAntesDoParto);
+    const nivel = emCasa > parto ? 'tarde' : emCasa > ideal ? 'apertado' : 'ok';
+    const gest = 280 - Math.round((parto - hoje) / 864e5); // dias de gestação hoje (40 semanas = 280 dias)
+    const sem = Math.floor(gest / 7), dd = gest % 7;
+    const restam = Math.max(0, Math.floor((alvo - Date.now()) / 864e5));
+    const link = zap(`Olá, Millu! 😊 O bebê está previsto para ${parto.toLocaleDateString('pt-BR')} e quero garantir o kit agora!`);
+    const botao = txt => `<a class="btn btn-zap" target="_blank" rel="noopener" href="${link}"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-zap"/></svg>${txt}</a>`;
+    let html = `
+      <p class="cont-rot"><i class="vivo"></i>Faltam</p>
+      <span class="sr">Faltam ${restam} dias para a chegada do bebê.</span>
+      <div class="contagem" aria-hidden="true">
+        <div><b data-u="d">${restam}</b><span>dias</span></div><div><b data-u="h">00</b><span>horas</span></div><div><b data-u="m">00</b><span>min</span></div><div><b data-u="s">00</b><span>seg</span></div>
+      </div>
+      <p class="cont-sub">para a chegada do bebê ♡ <b>${dataBR(parto)}</b></p>`;
+    if (gest >= 0) html += `
+      <div class="gestacao">
+        <div class="gest-topo"><span>Gestação</span><b>${sem} semana${sem === 1 ? '' : 's'}${dd ? ` e ${dd} dia${dd > 1 ? 's' : ''}` : ''}</b></div>
+        <div class="gest-barra"><i style="--p:${Math.min(100, gest / 2.8).toFixed(1)}%"></i></div>
+      </div>`;
+    if (nivel === 'ok') html += `
+      <p class="cont-pedir"><b>Pedindo hoje</b>, fica assim:</p>
+      <div class="linha-tempo">
+        <div class="lt-item" style="--c:var(--rosa)"><div><b>Pedido e nome do bebê</b><span>hoje, ${dataBR(hoje)}</span></div></div>
+        <div class="lt-item" style="--c:var(--lilas)"><div><b>Bordado pronto</b><span>por volta de ${dataBR(pronto)}</span></div></div>
+        <div class="lt-item" style="--c:var(--azul)"><div><b>Kit em casa</b><span>por volta de ${dataBR(emCasa)}</span></div></div>
+        <div class="lt-item" style="--c:var(--ouro)"><div><b>Chegada do bebê</b><span>${dataBR(parto)} ♡</span></div></div>
+      </div>
+      ${botao('Garantir o meu kit agora')}
+      <p class="cont-nota">Cada kit é bordado sob encomenda, com o nome do bebê. Quanto antes o pedido, mais tranquila a espera.</p>`;
+    else html += `
+      <div class="alerta"><b>${nivel === 'tarde' ? 'Corra!' : 'Está em cima da hora!'}</b> ${nivel === 'tarde'
+        ? `Pelo prazo normal, pedindo hoje o kit chegaria por volta de ${dataBR(emCasa)}, depois da data prevista. Chame a Millu agora para ver se ainda dá tempo.`
+        : `Pedindo hoje, o kit chega por volta de ${dataBR(emCasa)}, bem pertinho do parto. Chame a Millu agora para garantir o seu.`}</div>
+      ${botao(nivel === 'tarde' ? 'Falar com a Millu agora' : 'Garantir o meu kit agora')}`;
+    resPrazo.innerHTML = html;
+    resPrazo.classList.toggle('urgente', nivel !== 'ok');
+    const u = k => $(`[data-u="${k}"]`, resPrazo);
+    const cd = u('d'), ch = u('h'), cm = u('m'), cs = u('s');
+    const tique = () => {
+      const t = Math.max(0, Math.floor((alvo - Date.now()) / 1000));
+      cd.textContent = Math.floor(t / 86400);
+      ch.textContent = dois(Math.floor(t / 3600) % 24);
+      cm.textContent = dois(Math.floor(t / 60) % 60);
+      cs.textContent = dois(t % 60);
+    };
+    tique(); relogio = setInterval(tique, 1000);
+    requestAnimationFrame(() => requestAnimationFrame(() => resPrazo.classList.add('cheio')));
+  }
+  $('#formDpp').addEventListener('submit', e => { e.preventDefault(); calcularPrazo(); });
+  dpp.addEventListener('change', () => { if (dpp.value && +dpp.value.slice(0, 4) >= hoje.getFullYear()) calcularPrazo(); });
 
   // ------------------------------------------------------------ dúvidas: abre uma por vez
   $$('.duvidas-lista details').forEach(d => d.addEventListener('toggle', () => {

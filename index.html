@@ -18,6 +18,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Nunito:wght@400;600;700;800;900&family=Great+Vibes&family=Allura&family=Sacramento&family=Yellowtail&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="preload" href="js/logo-data.js" as="script">
+<link rel="preload" href="js/logo.js" as="script">
 </head>
 <body class="abrindo">
 
@@ -168,7 +170,7 @@
     </div>
     <div class="como-cta rv">
       <a class="btn btn-pri" href="#catalogo">Escolher o kit</a>
-      <a class="btn btn-sec" href="#frete">Vai chegar a tempo?</a>
+      <a class="btn btn-sec" href="#frete">Quanto falta para o parto?</a>
     </div>
   </div>
 </section>
@@ -183,7 +185,7 @@
     <div class="hist-txt">
       <p class="kicker rv">Nossa história</p>
       <h2 class="rv" style="margin-top:14px">Um nome que nasceu do amor por duas meninas</h2>
-      <div class="nome-origem rv" id="nomeOrigem"><span class="n">Sofia <mark>Mil</mark>ena</span><span class="op">+</span><span class="n">Ana <mark>Lu</mark>ísa</span><span class="op">=</span><span class="resultado">Millu</span></div>
+      <div class="nome-origem rv" id="nomeOrigem"><span class="n">Sofia Milena</span><span class="par"><span class="op">+</span><span class="n">Ana Luísa</span></span><span class="par"><span class="op">=</span><span class="soma">Millu</span></span></div>
       <blockquote class="citacao rv">Me dedico com muito carinho para entregar peças especiais, exclusivas e únicas! Peças personalizadas especialmente com o nome de cada bebê que foi tão sonhado... desejado e é muito amado!
         <footer><b data-fundadora></b>, fundadora da Millu · cristã, mãe da Sofia e da Analu e esposa do Rafael</footer></blockquote>
       <p class="versiculo rv"><svg viewBox="0 0 28 28" fill="none" stroke="#C9A45C" stroke-width="1.8" stroke-linecap="round"><path d="M14 4v20M8 10h12"/></svg><span><i>“Os filhos são herança do Senhor.”</i> Gratidão a Deus sempre!</span></p>
@@ -242,11 +244,11 @@
         <p class="miudo">Valores estimados para 1 kit saindo de Minas Gerais. O frete exato é confirmado no WhatsApp, na hora do pedido.</p>
       </div>
       <div class="cartao rv d1">
-        <h3><span class="ic" style="background:var(--rosa-3)"><svg viewBox="0 0 24 24" fill="none" stroke="#D0607F" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 17s-2.6-1.6-2.6-3.3a1.4 1.4 0 0 1 2.6-.7 1.4 1.4 0 0 1 2.6.7c0 1.7-2.6 3.3-2.6 3.3z" fill="#E9849F" stroke="none"/></svg></span>Vai chegar a tempo?</h3>
-        <p>Coloque a data prevista do parto e veja até quando fazer o pedido com tranquilidade.</p>
+        <h3><span class="ic" style="background:var(--rosa-3)"><svg viewBox="0 0 24 24" fill="none" stroke="#D0607F" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 17s-2.6-1.6-2.6-3.3a1.4 1.4 0 0 1 2.6-.7 1.4 1.4 0 0 1 2.6.7c0 1.7-2.6 3.3-2.6 3.3z" fill="#E9849F" stroke="none"/></svg></span>Quanto falta para o bebê chegar?</h3>
+        <p>Coloque a data prevista do parto e veja a contagem regressiva e quando o kit chega se você pedir hoje.</p>
         <form class="linha-form" id="formDpp">
           <input id="dpp" class="campo" type="date" aria-label="Data prevista do parto">
-          <button class="btn btn-ink" type="submit">Ver prazo</button>
+          <button class="btn btn-ink" type="submit">Ver contagem</button>
         </form>
         <div class="resultado" id="resPrazo" aria-live="polite"></div>
         <p class="miudo" id="notaPrazo"></p>
@@ -268,7 +270,7 @@
       <details class="rv"><summary>Qual é o tamanho das peças?</summary><div class="resp"><p>Os kits são em tamanho único P, pensados para os primeiros meses do bebê. Sapatinhos e touquinhas são para bebês de 0 a 3 meses.</p></div></details>
       <details class="rv"><summary>O nome bordado é obrigatório?</summary><div class="resp"><p>Não! A personalização com o nome do bebê é opcional. Se você ainda não decidiu o nome, pode pedir o kit sem bordado ou combinar o nome depois com a Millu.</p></div></details>
       <details class="rv"><summary>Vocês enviam para fora do Brasil?</summary><div class="resp"><p>Sim! A Millu envia para todo o Brasil e também para o exterior. Na parte de frete, escolha “No exterior”, selecione o seu país e peça a cotação pelo WhatsApp.</p></div></details>
-      <details class="rv"><summary>Com quanto tempo de antecedência devo pedir?</summary><div class="resp"><p>O ideal é a saída de maternidade estar em casa por volta da 36ª semana de gestação. Use a calculadora “Vai chegar a tempo?” e confirme o prazo de produção com a Millu na hora do pedido.</p></div></details>
+      <details class="rv"><summary>Com quanto tempo de antecedência devo pedir?</summary><div class="resp"><p>O ideal é a saída de maternidade estar em casa por volta da 36ª semana de gestação. Use a contagem “Quanto falta para o bebê chegar?” para ver quando o kit chega se você pedir hoje, e confirme o prazo de produção com a Millu na hora do pedido.</p></div></details>
       <details class="rv"><summary>Como cuidar das peças bordadas?</summary><div class="resp"><p>Uma dica de carinho: lave à mão ou no ciclo delicado, com sabão neutro e a peça do avesso; não torça; seque à sombra e passe o ferro morno pelo avesso, sem passar em cima do bordado. Em caso de dúvida, pergunte à Millu.</p></div></details>
       <details class="rv"><summary>As peças são hipoalergênicas?</summary><div class="resp"><p>Os nossos rompers são feitos em tricô atemporal hipoalergênico. Para as outras peças, a Millu explica o material de cada kit no WhatsApp.</p></div></details>
     </div>

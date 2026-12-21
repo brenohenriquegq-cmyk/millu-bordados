@@ -21,7 +21,9 @@
   h1{font-family:Fraunces,serif;font-weight:400;font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:.4em 0 .3em}
   h1 em{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   header p{color:var(--ink2);max-width:60ch;margin:0 auto;line-height:1.6}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;width:min(1240px,92vw);margin:36px auto 80px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;width:min(960px,92vw);margin:36px auto 80px}
+  .op.escolhida{box-shadow:0 0 0 3px #E9B6C6,0 30px 60px -34px rgba(44,49,80,.35)}
+  .fita-escolha{position:absolute;top:14px;right:16px;background:var(--grad);color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
   .op{background:#fff;border-radius:28px;box-shadow:0 30px 60px -34px rgba(44,49,80,.35),0 8px 20px -12px rgba(44,49,80,.15);padding:22px;display:flex;flex-direction:column;position:relative}
   .op::before{content:"";position:absolute;inset:9px;border:1.5px dashed #EAD9E0;border-radius:21px;pointer-events:none}
   .tela{border-radius:20px;background:linear-gradient(160deg,#FFF6F8,#F2F7FD);aspect-ratio:1/1;display:grid;place-items:center;padding:8%;position:relative;overflow:hidden}
@@ -48,8 +50,8 @@
 <body>
 <header>
   <div class="eyebrow">Millu Bordados · para aprovar</div>
-  <h1>Escolha a <em>logo animada</em></h1>
-  <p>As três opções usam o desenho original da logo de vocês, só que em vetor (fica nítida em qualquer tamanho). Toque em “Ver de novo” para assistir outra vez e em “Ver no site” para ver a opção aplicada no site inteiro.</p>
+  <h1>A <em>logo animada</em> da Millu</h1>
+  <p>A escolhida (✓) mistura a B com a C: o bordado em relevo no bastidor, com o “millu” no degradê rosa, lilás e azul. É ela que abre o site. As outras opções ficam aqui para comparar. Todas usam o desenho original da logo de vocês, em vetor (nítida em qualquer tamanho). Toque em “Ver de novo” para assistir outra vez e em “Ver no site” para ver a opção aplicada no site inteiro.</p>
 </header>
 
 <main class="grid" id="grid"></main>
@@ -60,12 +62,12 @@
 <script src="js/logo.js"></script>
 <script>
   const grid = document.getElementById('grid');
-  ['a','b','c'].forEach((v, i) => {
+  ['d','a','b','c'].forEach((v, i) => {
     const info = MilluLogo.VARIANTES[v];
     const card = document.createElement('article');
-    card.className = 'op';
+    card.className = v === 'd' ? 'op escolhida' : 'op';
     card.innerHTML = `
-      <div class="tela"><span class="letra">${'ABC'[i]}</span><div class="slot" style="width:100%"></div></div>
+      <div class="tela"><span class="letra">${v === 'd' ? '✓' : v.toUpperCase()}</span>${v === 'd' ? '<span class="fita-escolha">Escolhida</span>' : ''}<div class="slot" style="width:100%"></div></div>
       <h2>${info.nome}</h2>
       <p>${info.desc}</p>
       <div class="mini">
