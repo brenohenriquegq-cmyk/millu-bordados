@@ -51,7 +51,7 @@
 <header>
   <div class="eyebrow">Millu Bordados · para aprovar</div>
   <h1>A <em>logo animada</em> da Millu</h1>
-  <p>A escolhida (✓) mistura a B com a C: o bordado em relevo no bastidor, com o “millu” no degradê rosa, lilás e azul. É ela que abre o site. As outras opções ficam aqui para comparar. Todas usam o desenho original da logo de vocês, em vetor (nítida em qualquer tamanho). Toque em “Ver de novo” para assistir outra vez e em “Ver no site” para ver a opção aplicada no site inteiro.</p>
+  <p>A principal (✓) é a logo nova da Millu, a do arco-íris, redesenhada em vetor igual à arte de vocês: na abertura do site, a agulha borda cada arco, o coração pula e o nome aparece. As opções feitas sobre a logo anterior ficam aqui para comparar. Toque em “Ver de novo” para assistir outra vez e em “Ver no site” para ver a opção aplicada no site inteiro.</p>
 </header>
 
 <main class="grid" id="grid"></main>
@@ -62,12 +62,12 @@
 <script src="js/logo.js"></script>
 <script>
   const grid = document.getElementById('grid');
-  ['d','a','b','c'].forEach((v, i) => {
+  ['e','d','a','b','c'].forEach((v, i) => {
     const info = MilluLogo.VARIANTES[v];
     const card = document.createElement('article');
-    card.className = v === 'd' ? 'op escolhida' : 'op';
+    card.className = v === 'e' ? 'op escolhida' : 'op';
     card.innerHTML = `
-      <div class="tela"><span class="letra">${v === 'd' ? '✓' : v.toUpperCase()}</span>${v === 'd' ? '<span class="fita-escolha">Escolhida</span>' : ''}<div class="slot" style="width:100%"></div></div>
+      <div class="tela"><span class="letra">${v === 'e' ? '✓' : v.toUpperCase()}</span>${v === 'e' ? '<span class="fita-escolha">Principal</span>' : ''}<div class="slot" style="width:100%"></div></div>
       <h2>${info.nome}</h2>
       <p>${info.desc}</p>
       <div class="mini">

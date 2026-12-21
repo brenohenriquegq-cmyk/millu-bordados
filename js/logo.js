@@ -1,7 +1,7 @@
 /* =====================================================================
-   Logo da Millu: 4 opções, todas feitas sobre o vetor da logo original
-   (a D, mistura da B com a C, é a escolhida e abre o site).
-   MilluLogo.mount(elemento, { variante:'a'|'b'|'c'|'d', animar:true, aoTerminar })
+   Logo da Millu. A principal é a E (a logo nova do arco-íris, que a loja
+   mandou em 20/12). A..D são as opções antigas, feitas sobre a logo anterior.
+   MilluLogo.mount(elemento, { variante:'a'|'b'|'c'|'d'|'e', animar:true, aoTerminar })
    ===================================================================== */
 (function () {
   const D = window.MILLU_LOGO_DATA;
@@ -12,7 +12,8 @@
     a: { nome: 'Clássica', desc: 'A logo de vocês, fiel ao desenho original, em azul-marinho com o coração rosa. A agulha entra, a linha desenha o coração (o pingo do “i”) e o nome se escreve.' },
     b: { nome: 'Bordada no bastidor', desc: 'A mesma logo como um bordado de verdade: linha em relevo sobre linho, dentro de um bastidor. Vira selo, foto de perfil e etiqueta.' },
     c: { nome: 'Menino & Menina', desc: 'O nome em degradê rosa e azul, com uma agulhinha que borda cada letra na hora, e “BORDADOS” em letras modernas.' },
-    d: { nome: 'Bastidor Menino & Menina', desc: 'A escolhida: o bordado em relevo no bastidor da B, com o “millu” bordado no degradê rosa, lilás e azul da C.' }
+    d: { nome: 'Bastidor Menino & Menina', desc: 'O bordado em relevo no bastidor da B, com o “millu” bordado no degradê rosa, lilás e azul da C.' },
+    e: { nome: 'Arco-íris (a logo nova)', desc: 'A logo nova da Millu, fiel à arte: aro cobre, arco-íris em tons de terra, coração rosado. Na abertura, a agulha borda cada arco, o coração pula e o nome aparece.' }
   };
 
   // agulha: polígono fino em volta dela (para pintar de prata só a agulha)
@@ -156,15 +157,158 @@
     </svg>`;
   }
 
+  /* ---------------- E = a logo nova da Millu (arco-íris) ----------------
+     Fiel à arte que a loja mandou: aro cobre, 3 arcos (marrom, bege, caramelo),
+     coração rosado, "Millu" e "BORDADOS" (Montserrat, em vetor). Na abertura,
+     a agulha borda os arcos, o coração pula e o nome aparece. */
+  const E_CX = 200, E_CY = 200, E_R = 161.6;          // aro
+  const E_AX = 200, E_AY = 183;                        // centro dos arcos (= linha de base)
+  const E_ARCOS = [                                    // raio do meio, cor
+    { r: 79.2, cor: '#7B482E' },
+    { r: 61.2, cor: '#CDB18E' },
+    { r: 43.2, cor: '#B67447' }
+  ];
+  const E_LARG = 11.2;
+  // cores do aro cobre a cada 15° (a partir do topo, sentido horário), tiradas da arte
+  const E_COBRE = ['#C28A6C', '#E2B497', '#C78159', '#B16F4A', '#965A39', '#8B5B40', '#7A4630', '#7A4A34', '#7E5038', '#9E6A50', '#B37E60', '#D0A791',
+    '#DAAF97', '#AF7A5B', '#8C5234', '#8D5E47', '#B17149', '#C4855F', '#DDA47A', '#C58866', '#A8735A', '#8B5946', '#8A5541', '#A06A50'];
+  const arcoD = r => `M${E_AX - r} ${E_AY} A${r} ${r} 0 0 1 ${E_AX + r} ${E_AY}`;
+  const CORACAO = 'M200.6 179.2 C192 172.6 188.6 168.4 188.6 164.4 C188.6 161.2 191 159 193.9 159 C196.6 159 199 160.6 200.6 163.3 C202.2 160.6 204.6 159 207.3 159 C210.2 159 212.6 161.2 212.6 164.4 C212.6 168.4 209.2 172.6 200.6 179.2 Z';
+
+  function hex2rgb(h) { return [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)); }
+  function aroCobre(u) {
+    // gradiente "cônico" do metal: 72 pedacinhos do aro, cada um com a cor interpolada
+    let s = '';
+    const N = 72;
+    for (let i = 0; i < N; i++) {
+      const pos = i / N * E_COBRE.length, k = Math.floor(pos), f = pos - k;
+      const c1 = hex2rgb(E_COBRE[k % E_COBRE.length]), c2 = hex2rgb(E_COBRE[(k + 1) % E_COBRE.length]);
+      const c = c1.map((v, j) => Math.round(v + (c2[j] - v) * f));
+      const a1 = (i / N) * 2 * Math.PI - Math.PI / 2, a2 = ((i + 1.15) / N) * 2 * Math.PI - Math.PI / 2;
+      const p = a => `${(E_CX + E_R * Math.cos(a)).toFixed(2)} ${(E_CY + E_R * Math.sin(a)).toFixed(2)}`;
+      s += `<path d="M${p(a1)} A${E_R} ${E_R} 0 0 1 ${p(a2)}" stroke="rgb(${c})"/>`;
+    }
+    return `<g fill="none" stroke-width="4.2">${s}</g>`;
+  }
+
+  function svgE(u, o) {
+    const E = window.MILLU_LOGO_E;
+    const an = o.animar;
+    const arcos = E_ARCOS.map((a, i) => `
+        <g${an ? ` mask="url(#${u}mArco${i})"` : ''}>
+          <path d="${arcoD(a.r)}" fill="none" stroke="${a.cor}" stroke-width="${E_LARG}"/>
+          <path d="${arcoD(a.r)}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="${E_LARG - 1.6}" stroke-dasharray=".9 1.5"/>
+          <path d="${arcoD(a.r)}" fill="none" stroke="#3B2012" stroke-opacity=".08" stroke-width="${E_LARG - 1.6}" stroke-dasharray=".7 1.7" stroke-dashoffset="1.2"/>
+        </g>`).join('');
+    const masks = an ? E_ARCOS.map((a, i) => `<mask id="${u}mArco${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><path data-arco="${i}" d="${arcoD(a.r)}" fill="none" stroke="#fff" stroke-width="${E_LARG + 4}"/></mask>`).join('') : '';
+    return `<svg class="millu-logo v-e" viewBox="34 34 332 332" role="img" aria-label="Millu Bordados">
+      <defs>${defsBase(u)}
+        <linearGradient id="${u}tintaE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E4B31"/><stop offset="1" stop-color="#6E3E26"/></linearGradient>
+        <linearGradient id="${u}linhaE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C98F68"/><stop offset="1" stop-color="#8C5234"/></linearGradient>
+        <filter id="${u}relevoE" x="-6%" y="-10%" width="112%" height="125%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="1" result="b"/>
+          <feSpecularLighting in="b" surfaceScale="2" specularConstant=".55" specularExponent="24" lighting-color="#ffffff" result="s"><feDistantLight azimuth="225" elevation="55"/></feSpecularLighting>
+          <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+          <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".35" k4="0" result="lit"/>
+          <feGaussianBlur in="SourceAlpha" stdDeviation="1" result="sh"/>
+          <feOffset in="sh" dx=".5" dy="1.2" result="sh2"/>
+          <feComponentTransfer in="sh2" result="sh3"><feFuncA type="linear" slope=".22"/></feComponentTransfer>
+          <feMerge><feMergeNode in="sh3"/><feMergeNode in="lit"/></feMerge>
+        </filter>
+        ${an ? `<mask id="${u}mAnel" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><circle data-anel cx="${E_CX}" cy="${E_CY}" r="${E_R}" fill="none" stroke="#fff" stroke-width="9" transform="rotate(-90 ${E_CX} ${E_CY})"/></mask>
+        <mask id="${u}mBoE" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><rect data-wipe-e x="125" y="262" width="0" height="28" fill="#fff"/></mask>` : ''}
+        ${masks}
+      </defs>
+      <g class="e-disco">
+        <circle cx="${E_CX}" cy="${E_CY}" r="${E_R + 1}" fill="#FFFFFF"/>
+        <g${an ? ` mask="url(#${u}mAnel)"` : ''}>${aroCobre(u)}</g>
+      </g>
+      <g filter="url(#${u}relevoE)">${arcos}</g>
+      <g class="e-coracao"><path d="${CORACAO}" fill="#E6BBA6" filter="url(#${u}relevoE)"/></g>
+      <g class="e-nome" fill="url(#${u}tintaE)" filter="url(#${u}relevoE)">${E.millu.map((d, i) => `<path class="e-letra" data-letra="${i}" d="${d}"/>`).join('')}</g>
+      <g${an ? ` mask="url(#${u}mBoE)"` : ''}><path d="${E.bordados}" fill="#C39A86"/></g>
+      ${an ? `<g class="agulhinha" opacity="0"><path d="M-26 0 L10 0" stroke="url(#${u}prata)" stroke-width="3.2" stroke-linecap="round"/><path d="M10 0 L13 0" stroke="#8F98AD" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="6" cy="0" rx="3.2" ry="1.1" fill="none" stroke="#7E879C" stroke-width=".9"/><path d="M5 0 C-4 6 -14 8 -26 6" stroke="url(#${u}linhaE)" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>` : ''}
+    </svg>`;
+  }
+
+  function animarE(svg, o, ctl) {
+    const disco = svg.querySelector('.e-disco');
+    const anel = svg.querySelector('[data-anel]');
+    const LA = 2 * Math.PI * E_R;
+    anel.style.strokeDasharray = LA; anel.style.strokeDashoffset = LA;
+    const arcos = [...svg.querySelectorAll('[data-arco]')].map(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L + ' ' + (L + 10); p.style.strokeDashoffset = L; return { el: p, L }; });
+    const cor = svg.querySelector('.e-coracao');
+    const letras = [...svg.querySelectorAll('.e-letra')];
+    const wipe = svg.querySelector('[data-wipe-e]');
+    const agulha = svg.querySelector('.agulhinha');
+    letras.forEach(l => { l.style.transformBox = 'fill-box'; l.style.transformOrigin = '50% 100%'; l.style.opacity = 0; });
+    cor.style.transformBox = 'fill-box'; cor.style.transformOrigin = '50% 80%'; cor.style.transform = 'scale(0)';
+    const T = {
+      disco: [0, 750], anel: [150, 1150],
+      arcos: [[700, 620], [1250, 560], [1740, 520]],
+      coracao: [2250, 520], letras: [2400, 950], bordados: [3150, 650]
+    };
+    const fim = T.bordados[0] + T.bordados[1] + 120;
+    const prog = (t, [s, d]) => Math.max(0, Math.min(1, (t - s) / d));
+    let t0 = null, parado = false;
+    function quadro(now) {
+      if (parado) return;
+      if (t0 === null) t0 = now;
+      const t = now - t0;
+      const pd = prog(t, T.disco);
+      disco.style.transformOrigin = '200px 200px';
+      disco.style.transform = `scale(${.86 + .14 * ease.mola(pd)})`;
+      disco.style.opacity = Math.min(1, pd * 2.2);
+      anel.style.strokeDashoffset = LA * (1 - ease.inOut(prog(t, T.anel)));
+      let ponta = null;
+      arcos.forEach((a, i) => {
+        const p = ease.inOut(prog(t, T.arcos[i]));
+        a.el.style.strokeDashoffset = a.L * (1 - p);
+        if (p > 0 && p < 1) ponta = { a, p };
+      });
+      if (agulha) {
+        agulha.setAttribute('opacity', ponta ? 1 : 0);
+        if (ponta) {
+          const L = ponta.a.L * ponta.p, p1 = ponta.a.el.getPointAtLength(Math.max(0, L - 2)), p2 = ponta.a.el.getPointAtLength(L);
+          agulha.setAttribute('transform', `translate(${p2.x} ${p2.y}) rotate(${Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI})`);
+        }
+      }
+      const pc = prog(t, T.coracao);
+      cor.style.transform = `scale(${pc === 0 ? 0 : ease.mola(pc)})`;
+      letras.forEach((l, i) => {
+        const pl = prog(t, [T.letras[0] + i * 140, 420]);
+        l.style.opacity = ease.out(pl);
+        l.style.transform = `translateY(${(1 - ease.mola(pl)) * 14}px)`;
+      });
+      wipe.setAttribute('width', 150 * ease.out(prog(t, T.bordados)));
+      if (t < fim) requestAnimationFrame(quadro);
+      else { limpar(); o.aoTerminar && o.aoTerminar(); }
+    }
+    function limpar() {
+      disco.style.transform = 'none'; disco.style.opacity = 1;
+      anel.style.strokeDashoffset = 0;
+      arcos.forEach(a => (a.el.style.strokeDashoffset = 0));
+      if (agulha) agulha.setAttribute('opacity', 0);
+      cor.style.transform = 'none';
+      letras.forEach(l => { l.style.opacity = 1; l.style.transform = 'none'; });
+      wipe.setAttribute('width', 160);
+    }
+    ctl.finish = () => { parado = true; limpar(); o.aoTerminar && o.aoTerminar(); };
+    ctl.duracao = fim;
+    requestAnimationFrame(quadro);
+    return ctl;
+  }
+
   function mount(el, opcoes) {
     const o = Object.assign({ variante: 'a', animar: true }, opcoes || {});
     if (reduz) o.animar = false;
     const u = 'ml' + (++uid) + '-';
-    const fab = { a: svgA, b: svgB, c: svgC, d: (u, op) => svgB(u, op, true) }[o.variante] || svgA;
+    const fab = { a: svgA, b: svgB, c: svgC, d: (u, op) => svgB(u, op, true), e: svgE }[o.variante] || svgA;
     el.innerHTML = fab(u, o);
     const svg = el.querySelector('svg');
     const ctl = { svg, replay: () => mount(el, opcoes), finish: () => {} };
     if (!o.animar) { o.aoTerminar && o.aoTerminar(); return ctl; }
+    if (o.variante === 'e') return animarE(svg, o, ctl);
 
     const pens = {};
     svg.querySelectorAll('[data-pen]').forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L + ' ' + (L + 10); p.style.strokeDashoffset = L; pens[p.dataset.pen] = { el: p, L }; });

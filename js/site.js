@@ -13,10 +13,10 @@
   // sem zoom de pinça: o Safari do iPhone ignora o "user-scalable=no", então a trava vai aqui também
   ['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
 
-  // ------------------------------------------------------------ logo: a D (bastidor + degradê) é a escolhida;
-  // ?logo=a|b|c no link mostra as outras opções (página logos.html)
+  // ------------------------------------------------------------ logo: a E (a logo nova do arco-íris) é a principal;
+  // ?logo=a|b|c|d no link mostra as opções antigas (página logos.html)
   const pedida = (new URLSearchParams(location.search).get('logo') || '').toLowerCase();
-  const variante = ['a', 'b', 'c', 'd'].includes(pedida) ? pedida : 'd';
+  const variante = ['a', 'b', 'c', 'd', 'e'].includes(pedida) ? pedida : 'e';
   const noBastidor = variante === 'b' || variante === 'd';
   $$('[data-logo]').forEach(el => MilluLogo.mount(el, { variante, animar: false }));
 
@@ -106,6 +106,7 @@
   // a logo abre o site toda vez que alguém entra (pedido do Breno)
   const caixaLogo = $('#abLogo');
   if (noBastidor) caixaLogo.classList.add('v-b');
+  if (variante === 'e') caixaLogo.classList.add('v-e');
   if (reduz) {
     // celular com "reduzir movimento": a logo aparece pronta, sem se desenhar
     MilluLogo.mount(caixaLogo, { variante, animar: false });
@@ -244,7 +245,7 @@
   const story = $('#story'), sBarras = $('#storyBarras'), sImg = $('#storyImg'), sLeg = $('#storyLeg');
   $('#bolinhas').innerHTML = M.stories.map(s => `<button class="bolinha" type="button" data-story="${s.id}"><span class="anel"><img src="${s.capa}" alt="" loading="lazy"></span>${s.titulo}</button>`).join('');
   $('#storyAv').innerHTML = '';
-  MilluLogo.mount($('#storyAv'), { variante: noBastidor ? variante : 'a', animar: false });
+  MilluLogo.mount($('#storyAv'), { variante: (noBastidor || variante === 'e') ? variante : 'a', animar: false });
   let sAtual = null, sIdx = 0, sT0 = 0, sRaf = 0, sPausa = false, sPausaEm = 0;
   const DUR = 4800;
   function linkDestaque(s) {
