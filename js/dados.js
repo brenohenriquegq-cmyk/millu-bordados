@@ -113,7 +113,7 @@ window.MILLU = {
     { id: 'romper-vermelho', naFoto: 'Luna', cat: 'romper', nome: 'Romper · Vermelho', preco: 89.9, de: 99.9, parcelas: 2,
       itens: ['1 romper bordado com nome'], detalhes: ['Modelinho curto', 'Tricô atemporal hipoalergênico'], fotos: ['luna'] },
     // ---------- naninhas ----------
-    { id: 'naninha-leao', naFoto: 'Isaac', cat: 'naninha', nome: 'Naninha Leão', preco: 123.9, de: 129.9,
+    { id: 'naninha-leao', naFoto: 'Miguel', cat: 'naninha', nome: 'Naninha Leão', preco: 123.9, de: 129.9,
       itens: ['1 naninha com o nome bordado'], detalhes: ['Cabecinha: 10 cm aprox.', 'Altura: 30 cm aprox.', 'O valor já inclui o nome bordado'], fotos: ['naninha-leao'] },
     { id: 'naninha-boneca', naFoto: 'Maria Eduarda', cat: 'naninha', nome: 'Naninha Bonequinha', preco: 123.9, de: 129.9,
       itens: ['1 naninha com o nome bordado'], detalhes: ['Cabecinha: 10 cm aprox.', 'Altura: 30 cm aprox.', 'O valor já inclui o nome bordado'], fotos: ['naninha-boneca', 'naninha-eloa'] },
