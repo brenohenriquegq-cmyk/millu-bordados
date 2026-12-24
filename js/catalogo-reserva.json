@@ -1,0 +1,512 @@
+[
+ {
+  "id": "kit-lara",
+  "dados": {
+   "de": 453,
+   "cat": "menina",
+   "nome": "Kit 4 Peças · Vermelho com Nossa Senhora",
+   "nota": "Bordado da manta: “Cubra-me com seu manto de amor!”",
+   "fotos": [
+    "lara",
+    "lara-gola"
+   ],
+   "itens": [
+    "Manta bordada com nome, frase e Nossa Senhora",
+    "Macacão",
+    "Body bordado com nome e detalhe de Nossa Senhora"
+   ],
+   "preco": 408,
+   "atelie": {
+    "base": "gola-vermelha",
+    "motivo": "ns"
+   },
+   "naFoto": "Lara",
+   "parcelas": 6
+  }
+ },
+ {
+  "id": "kit-laura",
+  "dados": {
+   "de": 384,
+   "cat": "menina",
+   "nome": "Kit 3 Peças · Vermelho",
+   "fotos": [
+    "laura"
+   ],
+   "itens": [
+    "Manta bordada com nome",
+    "Macacão",
+    "Body bordado com nome"
+   ],
+   "preco": 339,
+   "atelie": {
+    "base": "gola-vermelha"
+   },
+   "naFoto": "Laura",
+   "parcelas": 6
+  }
+ },
+ {
+  "id": "kit-cecilia",
+  "dados": {
+   "de": 368,
+   "cat": "menina",
+   "nome": "Kit 4 Peças · Lilás",
+   "nota": "Com nome na manta e na gola do body",
+   "fotos": [
+    "cecilia",
+    "cecilia-gola",
+    "cecilia-manta"
+   ],
+   "itens": [
+    "Manta bordada",
+    "Vestido",
+    "Meia-calça",
+    "Body"
+   ],
+   "preco": 339,
+   "atelie": {
+    "base": "gola-lilas"
+   },
+   "naFoto": "Cecília",
+   "parcelas": 6
+  }
+ },
+ {
+  "id": "kit-serena",
+  "dados": {
+   "de": 399,
+   "cat": "menina",
+   "nome": "Kit 5 Peças · Amarelo",
+   "nota": "Com nome na manta e na gola do body",
+   "fotos": [
+    "serena",
+    "serena-manta"
+   ],
+   "itens": [
+    "Manta",
+    "Vestido",
+    "Casaquinho",
+    "Meia-calça",
+    "Body bordado"
+   ],
+   "preco": 339,
+   "atelie": {
+    "cor": "amarelo",
+    "base": "manta"
+   },
+   "naFoto": "Serena",
+   "parcelas": 6
+  }
+ },
+ {
+  "id": "kit-catarina",
+  "dados": {
+   "de": 368,
+   "cat": "menina",
+   "nome": "Kit 4 Peças · Xadrez",
+   "fotos": [
+    "catarina"
+   ],
+   "itens": [
+    "Manta bordada",
+    "Vestido",
+    "Meia-calça",
+    "Body bordado"
+   ],
+   "preco": 289,
+   "atelie": {
+    "base": "gola-vermelha",
+    "motivo": "cereja"
+   },
+   "naFoto": "Catarina",
+   "parcelas": 6
+  }
+ },
+ {
+  "id": "kit-theo",
+  "dados": {
+   "de": 368,
+   "cat": "menino",
+   "nome": "Kit 4 Peças · Verde Bandeira",
+   "nota": "Com nome na manta e na gola do body",
+   "fotos": [
+    "theo-a"
+   ],
+   "itens": [
+    "Manta bordada com nome",
+    "Salopete",
+    "Casaquinho",
+    "Body bordado com nome"
+   ],
+   "preco": 339,
+   "atelie": {
+    "cor": "bandeira",
+    "base": "manta"
+   },
+   "naFoto": "Theo",
+   "parcelas": 6
+  }
+ },
+ {
+  "id": "kit-anthony",
+  "dados": {
+   "de": 432,
+   "cat": "menino",
+   "nome": "Kit 5 Peças · Branco",
+   "fotos": [
+    "anthony-a"
+   ],
+   "itens": [
+    "Manta bordada",
+    "Jardineira",
+    "Casaquinho",
+    "Touca tricô",
+    "Body bordado"
+   ],
+   "preco": 349,
+   "atelie": {
+    "cor": "branco",
+    "base": "manta",
+    "linha": "dourado"
+   },
+   "naFoto": "Anthony",
+   "parcelas": 6
+  }
+ },
+ {
+  "id": "kit-joao-gustavo",
+  "dados": {
+   "de": 383,
+   "cat": "menino",
+   "nome": "Kit 4 Peças · Azul Claro",
+   "nota": "Com nome na manta e na gola do body",
+   "fotos": [
+    "joao-gustavo"
+   ],
+   "itens": [
+    "Manta bordada com nome",
+    "Salopete",
+    "Casaquinho",
+    "Body bordado com nome"
+   ],
+   "preco": 339,
+   "atelie": {
+    "cor": "azul",
+    "base": "manta"
+   },
+   "naFoto": "João Gustavo",
+   "parcelas": 6
+  }
+ },
+ {
+  "id": "kit-noah",
+  "dados": {
+   "de": 383,
+   "cat": "menino",
+   "nome": "Kit 4 Peças · Vermelho com Areia",
+   "nota": "Com nome na manta e na gola do body",
+   "fotos": [
+    "noah"
+   ],
+   "itens": [
+    "Manta bordada",
+    "Salopete",
+    "Casaquinho",
+    "Body"
+   ],
+   "preco": 349,
+   "atelie": {
+    "cor": "vermelho",
+    "base": "manta",
+    "motivo": "urso"
+   },
+   "naFoto": "Noah",
+   "parcelas": 6
+  }
+ },
+ {
+  "id": "kit-ravi",
+  "dados": {
+   "de": 368,
+   "cat": "menino",
+   "nome": "Kit 4 Peças · Vermelho Listrado",
+   "fotos": [
+    "ravi-a"
+   ],
+   "itens": [
+    "Manta bordada",
+    "Calça",
+    "Casaquinho",
+    "Body bordado"
+   ],
+   "preco": 299,
+   "atelie": {
+    "cor": "vermelho",
+    "base": "manta"
+   },
+   "naFoto": "Ravi",
+   "parcelas": 6
+  }
+ },
+ {
+  "id": "kit-gabriel",
+  "dados": {
+   "de": 368,
+   "cat": "menino",
+   "nome": "Kit 4 Peças · Vermelho",
+   "nota": "Com nome na manta e na gola do body",
+   "fotos": [
+    "gabriel"
+   ],
+   "itens": [
+    "Manta",
+    "Calça",
+    "Casaquinho",
+    "Body"
+   ],
+   "preco": 289,
+   "atelie": {
+    "cor": "vermelho",
+    "base": "manta"
+   },
+   "naFoto": "Gabriel",
+   "parcelas": 6
+  }
+ },
+ {
+  "id": "romper-body-verde",
+  "dados": {
+   "de": 179.9,
+   "cat": "romper",
+   "nome": "Kit Romper + Body · Verde Claro",
+   "fotos": [
+    "francisco",
+    "francisco-gola"
+   ],
+   "itens": [
+    "Romper verde claro",
+    "Body bordado com nome e detalhe"
+   ],
+   "preco": 161.9,
+   "atelie": {
+    "base": "gola-verde",
+    "motivo": "leao"
+   },
+   "naFoto": "Francisco",
+   "detalhes": [
+    "Modelinho curto",
+    "Tricô atemporal hipoalergênico"
+   ],
+   "parcelas": 3
+  }
+ },
+ {
+  "id": "romper-body-vermelho",
+  "dados": {
+   "de": 179.9,
+   "cat": "romper",
+   "nome": "Kit Romper + Body Bordado · Vermelho",
+   "fotos": [
+    "helena",
+    "helena-gola"
+   ],
+   "itens": [
+    "Romper vermelho",
+    "Body bordado com nome e detalhe"
+   ],
+   "preco": 161.9,
+   "atelie": {
+    "base": "gola-vermelha",
+    "motivo": "ns"
+   },
+   "naFoto": "Helena",
+   "detalhes": [
+    "Modelinho curto",
+    "Tricô atemporal hipoalergênico"
+   ],
+   "parcelas": 3
+  }
+ },
+ {
+  "id": "romper-verde",
+  "dados": {
+   "de": 99.9,
+   "cat": "romper",
+   "nome": "Romper · Verde Claro",
+   "fotos": [
+    "miguel-a"
+   ],
+   "itens": [
+    "1 romper bordado com nome"
+   ],
+   "preco": 89.9,
+   "naFoto": "Miguel",
+   "detalhes": [
+    "Modelinho curto",
+    "Tricô atemporal hipoalergênico"
+   ],
+   "parcelas": 2
+  }
+ },
+ {
+  "id": "romper-rosa",
+  "dados": {
+   "de": 99.9,
+   "cat": "romper",
+   "nome": "Romper · Rosa",
+   "fotos": [
+    "sofia"
+   ],
+   "itens": [
+    "1 romper bordado com nome"
+   ],
+   "preco": 89.9,
+   "naFoto": "Sofia",
+   "detalhes": [
+    "Modelinho curto",
+    "Tricô atemporal hipoalergênico"
+   ],
+   "parcelas": 2
+  }
+ },
+ {
+  "id": "romper-vermelho",
+  "dados": {
+   "de": 99.9,
+   "cat": "romper",
+   "nome": "Romper · Vermelho",
+   "fotos": [
+    "luna"
+   ],
+   "itens": [
+    "1 romper bordado com nome"
+   ],
+   "preco": 89.9,
+   "naFoto": "Luna",
+   "detalhes": [
+    "Modelinho curto",
+    "Tricô atemporal hipoalergênico"
+   ],
+   "parcelas": 2
+  }
+ },
+ {
+  "id": "naninha-leao",
+  "dados": {
+   "de": 129.9,
+   "cat": "naninha",
+   "nome": "Naninha Leão",
+   "fotos": [
+    "naninha-leao"
+   ],
+   "itens": [
+    "1 naninha com o nome bordado"
+   ],
+   "preco": 123.9,
+   "naFoto": "Miguel",
+   "detalhes": [
+    "Cabecinha: 10 cm aprox.",
+    "Altura: 30 cm aprox.",
+    "O valor já inclui o nome bordado"
+   ]
+  }
+ },
+ {
+  "id": "naninha-boneca",
+  "dados": {
+   "de": 129.9,
+   "cat": "naninha",
+   "nome": "Naninha Bonequinha",
+   "fotos": [
+    "naninha-boneca",
+    "naninha-eloa"
+   ],
+   "itens": [
+    "1 naninha com o nome bordado"
+   ],
+   "preco": 123.9,
+   "naFoto": "Maria Eduarda",
+   "detalhes": [
+    "Cabecinha: 10 cm aprox.",
+    "Altura: 30 cm aprox.",
+    "O valor já inclui o nome bordado"
+   ]
+  }
+ },
+ {
+  "id": "touca",
+  "dados": {
+   "cat": "touca",
+   "nome": "Touca Personalizada com Luvinhas",
+   "fotos": [
+    "joao-touca",
+    "ayla-touca"
+   ],
+   "itens": [
+    "1 touca com o nome bordado",
+    "1 par de luvinhas"
+   ],
+   "preco": 49.9,
+   "atelie": {
+    "base": "touca"
+   }
+  }
+ },
+ {
+  "id": "sapatinho-rose",
+  "dados": {
+   "cat": "sapatinho",
+   "nome": "Kit Sapatinho com Tiarinha · Rosê",
+   "fotos": [
+    "sapatinho-rose"
+   ],
+   "itens": [
+    "1 sapatinho",
+    "1 tiara"
+   ],
+   "preco": 89.9,
+   "detalhes": [
+    "Modelo luxo",
+    "Para bebês de 0 a 3 meses"
+   ]
+  }
+ },
+ {
+  "id": "sapatinho-rosa",
+  "dados": {
+   "cat": "sapatinho",
+   "nome": "Kit Sapatinho com Tiarinha · Rosa",
+   "fotos": [
+    "sapatinho-rosa"
+   ],
+   "itens": [
+    "1 sapatinho",
+    "1 tiarinha"
+   ],
+   "preco": 89.9,
+   "detalhes": [
+    "Para bebês de 0 a 3 meses"
+   ]
+  }
+ },
+ {
+  "id": "sapatinho-vermelho",
+  "dados": {
+   "cat": "sapatinho",
+   "nome": "Kit Sapatinho com Tiarinha · Vermelho",
+   "fotos": [
+    "sapatinho-vermelho"
+   ],
+   "itens": [
+    "1 sapatinho",
+    "1 tiara"
+   ],
+   "preco": 89.9,
+   "detalhes": [
+    "Modelo luxo",
+    "Para bebês de 0 a 3 meses"
+   ]
+  }
+ }
+]

@@ -166,18 +166,27 @@
   // ------------------------------------------------------------ catálogo online (painel da Millu)
   // o site abre com o catálogo de js/dados.js; se o catálogo online responder, ele substitui
   // (só as peças ativas). Se o serviço estiver fora do ar, fica o de dados.js.
+  // catálogo: 1º o painel da loja (Supabase); se falhar, a cópia diária guardada no próprio site; se falhar, o dados.js
+  function aplicarCatalogo(linhas) {
+    if (!Array.isArray(linhas) || !linhas.length) return false;
+    const lista = linhas.map(l => Object.assign({}, l.dados, { id: l.id })).filter(p => p.fotos && p.fotos.length && p.nome);
+    if (!lista.length) return false;
+    M.produtos = lista;
+    desenharVitrine();
+    $$('.prod', vitrine).forEach(c => c.classList.add('on'));
+    if (location.hash.startsWith('#p-') && !fichaAberta) { const p = M.produtos.find(x => '#p-' + x.id === location.hash); if (p) abrirFicha(p, false); }
+    return true;
+  }
+  function buscar(url, opcoes) {
+    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 6000);
+    return fetch(url, Object.assign({ signal: ctrl.signal }, opcoes)).then(r => (r.ok ? r.json() : Promise.reject(r.status)));
+  }
   function carregarOnline() {
     if (!M.online || !M.online.url) return;
-    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 6000);
-    fetch(`${M.online.url}/rest/v1/produtos?select=id,dados&ativo=eq.true&order=ordem.asc`, {
-      headers: { apikey: M.online.chave, Authorization: `Bearer ${M.online.chave}` }, signal: ctrl.signal
-    }).then(r => (r.ok ? r.json() : Promise.reject(r.status))).then(linhas => {
-      if (!Array.isArray(linhas) || !linhas.length) return;
-      M.produtos = linhas.map(l => Object.assign({}, l.dados, { id: l.id })).filter(p => p.fotos && p.fotos.length && p.nome);
-      desenharVitrine();
-      $$('.prod', vitrine).forEach(c => c.classList.add('on'));
-      if (location.hash.startsWith('#p-') && !fichaAberta) { const p = M.produtos.find(x => '#p-' + x.id === location.hash); if (p) abrirFicha(p, false); }
-    }).catch(() => {});
+    buscar(`${M.online.url}/rest/v1/produtos?select=id,dados&ativo=eq.true&order=ordem.asc`, {
+      headers: { apikey: M.online.chave, Authorization: `Bearer ${M.online.chave}` }
+    }).then(linhas => { if (!aplicarCatalogo(linhas)) throw 0; })
+      .catch(() => buscar('js/catalogo-reserva.json', { cache: 'no-cache' }).then(aplicarCatalogo).catch(() => {}));
   }
 
   // ------------------------------------------------------------ ficha do produto

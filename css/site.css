@@ -442,6 +442,10 @@ body.menu-aberto .gaveta { opacity: 1; visibility: visible; transform: none; }
 .rodape a { text-decoration: none; font-weight: 700; }
 .rodape a:hover { color: var(--rosa-esc); }
 .rod-base { margin-top: 44px; padding-top: 22px; border-top: 1px dashed rgba(44, 49, 80, .15); font-size: 14px; color: var(--ink-3); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.rod-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+.rodape .area-loja { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink-3); border: 1px solid rgba(44, 49, 80, .18); border-radius: 999px; padding: 6px 13px; }
+.rodape .area-loja svg { width: 15px; height: 15px; }
+.rodape .area-loja:hover { color: var(--ink); border-color: var(--ink-3); }
 
 /* ---------- WhatsApp flutuante ---------- */
 .zap-flut { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 80; display: flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #2BCB64, #149A4E); color: #fff; text-decoration: none; font-weight: 800; border-radius: 999px; padding: 12px 20px 12px 14px; box-shadow: 0 16px 34px -12px rgba(20, 150, 80, .8); transform: translateY(140%); transition: transform .5s cubic-bezier(.2, .9, .2, 1); }

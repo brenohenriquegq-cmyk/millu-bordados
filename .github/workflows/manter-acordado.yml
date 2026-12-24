@@ -1,0 +1,38 @@
+name: Manter o painel acordado
+
+# Todo dia às 06h17 (Brasília): usa o Supabase para ele nunca dormir
+# e guarda no site uma cópia do catálogo e das fotos do painel.
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: manter-acordado
+  cancel-in-progress: false
+
+jobs:
+  copia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Acordar o Supabase e guardar a cópia
+        run: node .github/scripts/reserva.mjs
+      - name: Salvar no site (se mudou)
+        run: |
+          git config user.name "millu-robo"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/catalogo-reserva.json
+          [ -d img/cat/online ] && git add img/cat/online img/cat/m/online
+          # a data da checagem só entra 1x por mês, para o GitHub não desligar o agendamento por falta de atividade
+          if [ "$(date +%d)" = "01" ]; then git add js/ultima-checagem.txt; fi
+          if git diff --cached --quiet; then echo "nada mudou"; exit 0; fi
+          git commit -m "Cópia diária do catálogo do painel"
+          git push
