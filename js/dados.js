@@ -65,11 +65,16 @@ window.MILLU = {
     { id: 'marinho', nome: 'Marinho', cor: '#2E3B66', linha: 'branco' }
   ],
 
+  // catálogo online (painel da loja em /painel). A chave abaixo é PÚBLICA por natureza: só lê as peças ativas.
+  online: { url: "https://moudfhpisyurbkfcofdl.supabase.co", chave: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1vdWRmaHBpc3l1cmJrZmNvZmRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNjM4MDcsImV4cCI6MjExMzYzOTgwN30.oQ6wcTKAaTIAB8F76HjxYK2rIEvKpvyhTq6EC7JvMb8" },
+
   categorias: [
     { id: 'todos', nome: 'Todos' },
     { id: 'menina', nome: 'Kits menina' },
     { id: 'menino', nome: 'Kits menino' },
+    { id: 'body', nome: 'Bodies' },
     { id: 'romper', nome: 'Rompers' },
+    { id: 'manta', nome: 'Mantas' },
     { id: 'naninha', nome: 'Naninhas' },
     { id: 'touca', naFoto: 'João', nome: 'Touquinhas' },
     { id: 'sapatinho', nome: 'Sapatinhos' }

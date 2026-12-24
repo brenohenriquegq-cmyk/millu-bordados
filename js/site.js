@@ -129,49 +129,75 @@
   $('#faixa').innerHTML = bloco + bloco;
 
   // ------------------------------------------------------------ catálogo
-  const catNome = { menina: 'Kit menina', menino: 'Kit menino', romper: 'Romper', naninha: 'Naninha', touca: 'Touquinha', sapatinho: 'Sapatinho' };
+  const catNome = { menina: 'Kit menina', menino: 'Kit menino', romper: 'Romper', body: 'Body', manta: 'Manta', naninha: 'Naninha', touca: 'Touquinha', sapatinho: 'Sapatinho' };
+  // foto: nome de arquivo (img/cat/...) ou endereço completo (foto enviada pelo painel)
+  const fotoURL = (f, mini) => /^https?:/.test(f) ? f : `img/cat/${mini ? 'm/' : ''}${f}.jpg`;
   const filtros = $('#filtros'), vitrine = $('#vitrine');
-  filtros.innerHTML = M.categorias.map((c, i) => `<button type="button" data-cat="${c.id}" aria-pressed="${i === 0}">${c.nome}</button>`).join('');
-  vitrine.innerHTML = M.produtos.map((p, i) => {
-    const desc = p.de ? Math.round((1 - p.preco / p.de) * 100) : 0;
-    return `<a class="prod rv" href="#p-${p.id}" data-id="${p.id}" data-cat="${p.cat}" style="transition-delay:${(i % 4) * .07}s">
-      <span class="foto"><img src="img/cat/m/${p.fotos[0]}.jpg" alt="${esc(p.nome)}" loading="lazy" width="560" height="700">
-        ${desc >= 3 ? `<span class="desc">-${desc}%</span>` : ''}
-        ${p.naFoto ? `<span class="na-foto">na foto: <em>${esc(p.naFoto)}</em></span>` : ''}</span>
-      <span class="info"><span class="cat">${catNome[p.cat]}</span><h3>${esc(p.nome)}</h3>
-        <span class="preco"><b>${brl(p.preco)}</b>${p.de ? `<s>${brl(p.de)}</s>` : ''}</span>
-        ${p.parcelas ? `<span class="parc">${p.parcelas}x de ${brl(p.preco / p.parcelas)} sem juros</span>` : '<span class="parc">Desconto no Pix</span>'}</span>
-    </a>`;
-  }).join('');
+  let catAtual = 'todos';
+  function desenharVitrine() {
+    const usadas = new Set(M.produtos.map(p => p.cat));
+    const cats = M.categorias.filter(c => c.id === 'todos' || usadas.has(c.id));
+    if (!cats.some(c => c.id === catAtual)) catAtual = 'todos';
+    filtros.innerHTML = cats.map(c => `<button type="button" data-cat="${c.id}" aria-pressed="${c.id === catAtual}">${c.nome}</button>`).join('');
+    vitrine.innerHTML = M.produtos.map((p, i) => {
+      const desc = p.de && p.preco ? Math.round((1 - p.preco / p.de) * 100) : 0;
+      return `<a class="prod rv" href="#p-${p.id}" data-id="${p.id}" data-cat="${p.cat}" style="transition-delay:${(i % 4) * .07}s"${catAtual === 'todos' || catAtual === p.cat ? '' : ' hidden'}>
+        <span class="foto"><img src="${fotoURL(p.fotos[0], true)}" alt="${esc(p.nome)}" loading="lazy" width="560" height="700">
+          ${desc >= 3 ? `<span class="desc">-${desc}%</span>` : ''}
+          ${p.naFoto ? `<span class="na-foto">na foto: <em>${esc(p.naFoto)}</em></span>` : ''}</span>
+        <span class="info"><span class="cat">${catNome[p.cat] || ''}</span><h3>${esc(p.nome)}</h3>
+          <span class="preco"><b>${p.preco ? brl(p.preco) : 'Consulte'}</b>${p.de ? `<s>${brl(p.de)}</s>` : ''}</span>
+          ${p.parcelas && p.preco ? `<span class="parc">${p.parcelas}x de ${brl(p.preco / p.parcelas)} sem juros</span>` : '<span class="parc">Desconto no Pix</span>'}</span>
+      </a>`;
+    }).join('');
+  }
+  desenharVitrine();
   filtros.addEventListener('click', e => {
     const b = e.target.closest('[data-cat]'); if (!b) return;
     $$('button', filtros).forEach(x => x.setAttribute('aria-pressed', x === b));
-    const cat = b.dataset.cat;
+    catAtual = b.dataset.cat;
     $$('.prod', vitrine).forEach(card => {
-      const mostra = cat === 'todos' || card.dataset.cat === cat;
+      const mostra = catAtual === 'todos' || card.dataset.cat === catAtual;
       card.hidden = !mostra;
       if (mostra) card.classList.add('on');
     });
   });
 
+  // ------------------------------------------------------------ catálogo online (painel da Millu)
+  // o site abre com o catálogo de js/dados.js; se o catálogo online responder, ele substitui
+  // (só as peças ativas). Se o serviço estiver fora do ar, fica o de dados.js.
+  function carregarOnline() {
+    if (!M.online || !M.online.url) return;
+    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 6000);
+    fetch(`${M.online.url}/rest/v1/produtos?select=id,dados&ativo=eq.true&order=ordem.asc`, {
+      headers: { apikey: M.online.chave, Authorization: `Bearer ${M.online.chave}` }, signal: ctrl.signal
+    }).then(r => (r.ok ? r.json() : Promise.reject(r.status))).then(linhas => {
+      if (!Array.isArray(linhas) || !linhas.length) return;
+      M.produtos = linhas.map(l => Object.assign({}, l.dados, { id: l.id })).filter(p => p.fotos && p.fotos.length && p.nome);
+      desenharVitrine();
+      $$('.prod', vitrine).forEach(c => c.classList.add('on'));
+      if (location.hash.startsWith('#p-') && !fichaAberta) { const p = M.produtos.find(x => '#p-' + x.id === location.hash); if (p) abrirFicha(p, false); }
+    }).catch(() => {});
+  }
+
   // ------------------------------------------------------------ ficha do produto
   const ficha = $('#ficha'), trilho = $('#fichaTrilho'), pontos = $('#fichaPontos'), info = $('#fichaInfo');
   let fichaAberta = null;
   function msgPedido(p, nome) {
-    return `Olá, Millu! 😊 Vim pelo site e tenho interesse no *${p.nome}* (${brl(p.preco)}).` +
+    return `Olá, Millu! 😊 Vim pelo site e tenho interesse no *${p.nome}*${p.preco ? ` (${brl(p.preco)})` : ''}.` +
       (nome ? `\nNome para bordar: *${nome}*` : '') + '\nPode me passar o prazo e o frete?';
   }
   function abrirFicha(p, empurrar = true) {
     fichaAberta = p;
-    trilho.innerHTML = p.fotos.map((f, i) => `<img src="img/cat/${f}.jpg" alt="${esc(p.nome)}${i ? ', detalhe' : ''}">`).join('');
+    trilho.innerHTML = p.fotos.map((f, i) => `<img src="${fotoURL(f)}" alt="${esc(p.nome)}${i ? ', detalhe' : ''}">`).join('');
     trilho.scrollLeft = 0;
     pontos.innerHTML = p.fotos.length > 1 ? p.fotos.map((_, i) => `<button type="button" aria-label="Foto ${i + 1}" class="${i ? '' : 'on'}"></button>`).join('') : '';
     const kit = p.cat === 'menina' || p.cat === 'menino';
     info.innerHTML = `
       <p class="kicker">${catNome[p.cat]}</p>
       <h3 id="fichaTitulo">${esc(p.nome)}</h3>
-      <div><div class="preco" style="padding-top:0"><b>${brl(p.preco)}</b>${p.de ? `<s>${brl(p.de)}</s>` : ''}</div>
-        ${p.parcelas ? `<p class="parc">ou ${p.parcelas}x de ${brl(p.preco / p.parcelas)} sem juros no cartão</p>` : ''}</div>
+      <div><div class="preco" style="padding-top:0"><b>${p.preco ? brl(p.preco) : 'Consulte'}</b>${p.de ? `<s>${brl(p.de)}</s>` : ''}</div>
+        ${p.parcelas && p.preco ? `<p class="parc">ou ${p.parcelas}x de ${brl(p.preco / p.parcelas)} sem juros no cartão</p>` : ''}</div>
       <div class="selos-mini"><span>Desconto no Pix</span><span>Brasil e exterior</span>${kit || p.cat === 'romper' ? '<span>Tamanho único P</span>' : ''}</div>
       <div><h4 style="margin:0 0 10px">${kit ? 'O que vem no kit' : 'O que vem'}</h4><ul class="itens">${p.itens.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>
       ${p.detalhes ? `<ul class="itens">${p.detalhes.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}
@@ -218,6 +244,7 @@
     if (p) abrirFicha(p);
   });
   ficha.addEventListener('click', e => { if (e.target.closest('[data-fechar]')) fecharFicha(); });
+  carregarOnline();
   trilho.addEventListener('scroll', () => {
     const i = Math.round(trilho.scrollLeft / trilho.clientWidth);
     $$('button', pontos).forEach((b, k) => b.classList.toggle('on', k === i));

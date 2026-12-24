@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel · Millu Bordados</title>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca"><span data-logo></span><div><b>Painel da Millu</b><small>catálogo do site</small></div></div>
+  <div class="topo-acoes" hidden id="topoAcoes">
+    <a class="bt claro" href="../" target="_blank" rel="noopener">Ver o site ↗</a>
+    <button class="bt claro" type="button" id="sair">Sair</button>
+  </div>
+</header>
+
+<!-- entrar -->
+<section class="caixa" id="telaEntrar" hidden>
+  <h1>Entrar</h1>
+  <p class="sub">Use o e-mail e a senha da loja.</p>
+  <form id="formEntrar">
+    <label>E-mail<input type="email" id="email" autocomplete="username" required></label>
+    <label>Senha<input type="password" id="senha" autocomplete="current-password" required></label>
+    <button class="bt" type="submit">Entrar</button>
+    <p class="msg" id="msgEntrar" role="alert"></p>
+  </form>
+  <button class="link" type="button" id="esqueci">Esqueci minha senha</button>
+</section>
+
+<!-- nova senha (vindo do e-mail de redefinição) -->
+<section class="caixa" id="telaSenha" hidden>
+  <h1>Nova senha</h1>
+  <p class="sub">Escolha a nova senha do painel (pelo menos 8 caracteres).</p>
+  <form id="formSenha">
+    <label>Nova senha<input type="password" id="novaSenha" minlength="8" autocomplete="new-password" required></label>
+    <button class="bt" type="submit">Salvar a nova senha</button>
+    <p class="msg" id="msgSenha" role="alert"></p>
+  </form>
+</section>
+
+<!-- catálogo -->
+<main id="telaCatalogo" hidden>
+  <div class="barra">
+    <div class="abas" id="abas">
+      <button type="button" data-f="todas" aria-pressed="true">Todas <i></i></button>
+      <button type="button" data-f="ativas" aria-pressed="false">No site <i></i></button>
+      <button type="button" data-f="desativadas" aria-pressed="false">Fora do site <i></i></button>
+      <button type="button" data-f="semPreco" aria-pressed="false">Sem preço <i></i></button>
+    </div>
+    <div class="barra-dir">
+      <input type="search" id="busca" placeholder="Buscar peça…" aria-label="Buscar peça">
+      <button class="bt" type="button" id="nova">+ Nova peça</button>
+    </div>
+  </div>
+  <p class="dica">Toque no botão <b>No site / Fora do site</b> para mostrar ou esconder a peça. Toque na peça para mudar nome, preço, fotos e o que vem no kit. As mudanças aparecem no site na hora.</p>
+  <div class="grade" id="grade"></div>
+</main>
+
+<!-- edição -->
+<div class="editor" id="editor" hidden>
+  <div class="editor-fundo" data-fechar></div>
+  <form class="editor-caixa" id="formPeca">
+    <div class="editor-cab"><h2 id="edTitulo">Editar peça</h2><button type="button" class="x" data-fechar aria-label="Fechar">×</button></div>
+    <div class="fotos" id="edFotos"></div>
+    <label class="bt claro arquivo">+ Adicionar foto<input type="file" id="edArquivo" accept="image/*" multiple hidden></label>
+    <p class="mini">A primeira foto é a que aparece no catálogo. Fotos em pé (formato de post do Instagram) ficam melhores.</p>
+    <label>Nome da peça<input id="edNome" required maxlength="90"></label>
+    <div class="duas">
+      <label>Categoria<select id="edCat"></select></label>
+      <label>Nome bordado na foto <small>(opcional)</small><input id="edNaFoto" maxlength="30"></label>
+    </div>
+    <div class="tres">
+      <label>Preço (R$)<input id="edPreco" inputmode="decimal" placeholder="Ex.: 149,90"></label>
+      <label>Preço “de” <small>(riscado)</small><input id="edDe" inputmode="decimal" placeholder="opcional"></label>
+      <label>Parcelas sem juros<input id="edParcelas" inputmode="numeric" placeholder="Ex.: 6"></label>
+    </div>
+    <label>O que vem <small>(uma coisa por linha)</small><textarea id="edItens" rows="4" placeholder="Manta bordada com nome&#10;Macacão&#10;Body bordado"></textarea></label>
+    <label>Detalhes <small>(opcional, uma coisa por linha)</small><textarea id="edDetalhes" rows="2"></textarea></label>
+    <label>Observação <small>(opcional)</small><input id="edNota" maxlength="160"></label>
+    <label class="chave"><input type="checkbox" id="edAtivo"> <span>Mostrar no site</span></label>
+    <p class="msg" id="msgPeca" role="alert"></p>
+    <div class="editor-rod">
+      <button type="button" class="link perigo" id="edApagar">Apagar peça</button>
+      <button class="bt" type="submit" id="edSalvar">Salvar</button>
+    </div>
+  </form>
+</div>
+
+<div class="aviso" id="aviso" role="status"></div>
+
+<script src="../js/dados.js"></script>
+<script src="../js/logo-data.js"></script>
+<script src="../js/logo.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>

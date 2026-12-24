@@ -15,3 +15,7 @@ img/cat/m/miguel.jpg
 img/cat/m/ravi.jpg
 img/cat/m/theo.jpg
 img/cat/m/yana.jpg
+# imagens para mandar à loja (não vão para o site)
+para-a-loja/
+# chaves (nunca vão para o site)
+.env*
